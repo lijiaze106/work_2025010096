@@ -1,0 +1,15 @@
+# ROS 编译生成文件
+build/
+devel/
+install/
+logs/
+.catkin_workspace
+
+# Python 缓存文件
+__pycache__/
+*.pyc
+*.pyo
+
+# 临时文件
+*.swp
+*~
