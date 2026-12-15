@@ -1,0 +1,27 @@
+<launch>
+
+    <!-- 1. 发布 base_link 到 laser 的静态变换 -->
+    <node pkg="tf2_ros"
+          type="static_transform_publisher"
+          name="laser_tf"
+          args="0.20 0 0.15 0 0 0 base_link laser" />
+
+    <!-- 2. 发布 base_link 到 imu_link 的静态变换 -->
+    <node pkg="tf2_ros"
+          type="static_transform_publisher"
+          name="imu_tf"
+          args="0 0 0.10 0 0 0 base_link imu_link" />
+
+    <!-- 3. 发布 base_link 到 camera_link 的静态变换 -->
+    <node pkg="tf2_ros"
+          type="static_transform_publisher"
+          name="camera_tf"
+          args="0.20 0 0.30 0 0 0 base_link camera_link" />
+
+    <!-- 4. 发布 camera_link 到 camera_optical_frame 的静态变换 -->
+    <node pkg="tf2_ros"
+          type="static_transform_publisher"
+          name="camera_optical_tf"
+          args="0 0 0 -1.5707963 0 -1.5707963 camera_link camera_optical_frame" />
+
+</launch>
